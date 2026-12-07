@@ -53,10 +53,13 @@ fun normTime(s: String?): String? {
     return "%02d:%02d".format(h, mi)
 }
 
-fun normDate(s: String?): String? = try {
-    LocalDate.parse((s ?: return null).trim()).toString()
-} catch (e: Exception) {
-    null
+fun normDate(s: String?): String? {
+    if (s == null) return null
+    return try {
+        LocalDate.parse(s.trim()).toString()
+    } catch (e: Exception) {
+        null
+    }
 }
 
 /** Проверка и нормализация события от LLM. null — событие отбрасывается (нет названия). */
